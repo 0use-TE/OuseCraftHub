@@ -1,0 +1,17 @@
+services:
+  hub:
+    image: nginx:stable-alpine
+    container_name: ousecraft-hub
+    restart: unless-stopped
+    ports:
+      - "18446:18446"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./public:/srv/site:ro
+      - ./packages:/srv/packages:ro
+      - ../acme/certs/0usecraft.cn:/tls:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        (while sleep 21600; do nginx -t && nginx -s reload; done) &
+        exec nginx -g 'daemon off;'

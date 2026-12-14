@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OuseCraft</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<div id="checking" role="status">打开 OuseCraft…</div>
+<dialog id="logs" aria-label="启动日志">
+<header>启动日志<span id="version"></span><button id="dismiss" aria-label="返回">×</button></header>
+<pre tabindex="0" id="logText"></pre>
+<footer><button id="logFolder">打开目录</button><span id="result" role="status"></span><button id="export">导出诊断</button></footer>
+</dialog>
+<section id="installer" hidden>
+<header><svg viewBox="0 0 38 38" width="29" aria-hidden="true"><path fill="#86c890" fill-rule="evenodd" d="M19 1L37 10 19 19 1 10Z M19 6L11 10 19 14 27 10Z"/><path fill="#3ca481" d="M1 12L18 21V37L1 28Z"/><path fill="#195947" d="M37 12L20 21V37L37 28Z"/></svg>OuseCraft<span>1.21.1</span><button data-log>日志</button></header>
+<form id="choose">
+<div class="row"><label for="path">安装位置</label><button type="button" id="beside">启动器所在目录</button></div>
+<div class="picker"><input id="path" required spellcheck="false" autocomplete="off" placeholder="选择安装文件夹"><button type="button" id="browse">浏览…</button></div>
+<div class="info" id="space" role="status"></div>
+<div class="install-actions"><button type="button" id="cancelInstall" hidden>取消</button><button id="install">开始安装</button></div>
+</form>
+<div id="installing" hidden>
+<div class="row"><strong id="step"></strong><span id="pct"></span></div>
+<progress max="100" id="progressBar"></progress>
+<div class="info" id="destination"></div>
+</div>
+</section>
+
+<main id="home" hidden>
+<header><svg viewBox="0 0 38 38" width="30" aria-hidden="true"><path fill="#86c890" fill-rule="evenodd" d="M19 1L37 10 19 19 1 10Z M19 6L11 10 19 14 27 10Z"/><path fill="#3ca481" d="M1 12L18 21V37L1 28Z"/><path fill="#195947" d="M37 12L20 21V37L37 28Z"/></svg>OuseCraft
+<button id="checkUpdate" title="更新启动器和游戏文件" aria-live="polite">检查更新</button><button id="settings" title="设置" aria-label="设置"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg></button>
+<button popovertarget="tools" title="更多" aria-label="更多" class="more">•••</button></header>
+<div id="tools" popover>
+<button data-open="register">注册账号</button>
+<button data-open="forgot">忘记密码</button>
+<button id="relocate">更改安装位置</button>
+<button data-open="folder">游戏目录</button>
+<button data-log>启动日志</button>
+</div>
+<form id="login" autocomplete="off">
+<div class="userBox"><input id="user" required placeholder="皮肤站邮箱或角色名" aria-label="皮肤站邮箱或角色名" maxlength="254" spellcheck="false" autocomplete="off" autofocus><button type="button" id="switchUser" aria-haspopup="dialog" title="切换或添加账号">切换 ▾</button></div>
+<div class="pass"><input id="pass" required type="password" placeholder="密码" aria-label="密码" maxlength="128" autocomplete="off"><button type="button" id="reveal" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M4 4L20 20"/></svg></button></div>
+<div class="row account"><label><input id="remember" type="checkbox" checked>记住密码</label><button type="button" data-open="skin" title="https://0usecraft.cn:18445/">皮肤站 ↗</button></div>
+<button id="start" disabled>检查环境…</button>
+</form>
+<div id="failure" hidden><div id="message" role="alert"></div><button data-log>查看日志</button></div>
+</main>
+<dialog id="accounts" aria-label="切换账号">
+<header>切换账号<button id="closeAccounts" aria-label="关闭">×</button></header>
+<div id="accountList"></div>
+<button id="addUser">＋ 添加账号</button>
+</dialog>
+<section id="prefs" hidden aria-label="游戏设置">
+<header><button id="back" aria-label="返回" title="取消并返回"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l-6 6 6 6M4 10h13"/></svg></button>游戏设置<button id="reset">恢复默认</button></header>
+<form id="options">
+<div class="address"><label>服务器<input id="host" required maxlength="253" spellcheck="false" autocomplete="off" placeholder="0usecraft.cn"></label>
+<label>端口<input type="number" min="1" max="65535" step="1" id="port" required></label></div>
+<label class="row">最大内存<select id="memory" aria-label="最大内存">
+<option value="2">2 GB</option><option value="3">3 GB</option><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="10">10 GB</option><option value="12">12 GB</option><option value="16">16 GB</option>
+</select></label>
+<div class="row toggles">
+<label><input id="join" type="checkbox" role="switch">自动进服</label>
+<label><input id="fullscreen" type="checkbox" role="switch">全屏启动</label>
+</div>
+<div id="warning" role="alert"></div>
+<button id="save">保存</button>
+</form>
+</section>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,9 @@
+/target/
+/work/
+/gen/
+/deploy/cache/
+/deploy/tools/
+/deploy/packages/
+/deploy/java.zip
+/deploy/public/
+*.log

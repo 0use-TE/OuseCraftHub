@@ -1,0 +1,32 @@
+[package]
+name = "ousecraft"
+version = "0.6.2"
+edition = "2021"
+build = "build.rs"
+[build-dependencies]
+tauri-build = "2"
+[dependencies]
+base64="0.23"
+ring="0.17"
+semver="1"
+regex="1"
+time={version="0.3",features=["formatting"]}
+tempfile="3"
+rfd = {version="0.18",default-features=false}
+windows-sys = {version="0.61",features=["Win32_Storage_FileSystem","Win32_System_Threading","Win32_Foundation","Win32_Security_Cryptography"]}
+tauri = "2"
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+sha2 = "0.10"
+reqwest = {version="0.13",default-features=false,features=["rustls","blocking","json"]}
+tauri-plugin-single-instance = "2"
+fastnbt = "2"
+
+
+[features]
+default=["custom-protocol"]
+custom-protocol=["tauri/custom-protocol"]
+
+
+
+
